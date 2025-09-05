@@ -8,20 +8,27 @@
 body { 
     font-family: Arial, sans-serif; 
     margin:0; 
-    background:#f5f5f5;  /* default terang */
+    background:#f5f5f5;  
     color:#222;
     font-size:18px;
     line-height:1.5em;
     font-weight: bold;
-    transition: all 0.3s ease;
+    text-align: center; /* seluruh teks default rata tengah */
+}
+
+/* Bungkus semua konten agar center */
+.container {
+    max-width: 900px;
+    margin: 0 auto; /* konten di tengah */
+    padding: 0 10px;
 }
 
 /* Banner */
-.banner-container {width: 100%; text-align: center;}
-.banner-img {width: 100%; height: auto; display: block;}
+.banner-container {width: 100%;}
+.banner-img {width: 100%; height: auto; display: block; margin: 0 auto;}
 
 /* Heading */
-h2{text-align:center;color:#1976d2;margin-top:15px;font-size:24px;}
+h2{color:#1976d2;margin-top:15px;font-size:24px;}
 
 /* Tabel */
 table{
@@ -64,7 +71,6 @@ input.poin,input.nama{
 }
 .btn-proses{background-color:#2e7d32;}
 .btn-reset{background-color:#c62828;}
-.btn-mode{background-color:#1976d2;}
 .btn-wa{background-color:#25D366;transition: transform 0.2s, box-shadow 0.2s;}
 .btn-wa:hover{transform: scale(1.05);box-shadow: 0 0 15px #25D366;}
 .btn-wa:active{transform: scale(0.95);box-shadow: 0 0 5px #25D366;}
@@ -76,6 +82,7 @@ input.poin,input.nama{
     padding:18px;
     margin:20px auto;
     width:95%;
+    max-width:700px;
     box-shadow:0 2px 6px rgba(0,0,0,0.2);
     font-size:16px;
 }
@@ -91,7 +98,6 @@ input.poin,input.nama{
 
 /* Gelar */
 .gelar-bawah{
-    text-align:center;
     margin-top:20px;
     font-size:20px;
     font-weight:bold;
@@ -109,6 +115,8 @@ input.poin,input.nama{
 </head>
 <body>
 
+<div class="container">
+
 <!-- Banner -->
 <div class="banner-container">
   <img src="baner.png" alt="Banner Remi" class="banner-img">
@@ -116,12 +124,11 @@ input.poin,input.nama{
 
 <h2>🏆 Skor Remi 4 Pemain</h2>
 
-<div style="text-align:center;">
+<div>
 <label>Poin Maksimum: 
 <input type="number" id="poinMaks" value="500" 
 style="font-size:18px;padding:8px;border-radius:8px;border:1px solid #ccc;background:#fff;color:#222;font-weight:bold;">
 </label>
-<br><br>
 </div>
 
 <table>
@@ -138,7 +145,7 @@ style="font-size:18px;padding:8px;border-radius:8px;border:1px solid #ccc;backgr
 
 <div id="gelarContainer" class="gelar-bawah"></div>
 
-<div style="text-align:center;">
+<div>
 <button class="btn btn-proses" onclick="prosesSkor()">➕ Proses Ronde</button>
 <button class="btn btn-reset" onclick="resetGame()">🔄 Reset Permainan</button>
 </div>
@@ -151,6 +158,8 @@ style="font-size:18px;padding:8px;border-radius:8px;border:1px solid #ccc;backgr
 <div id="footer">
 <button class="btn btn-wa pulse" onclick="kirimWhatsApp()">Weenz Custom App</button>
 </div>
+
+</div> <!-- end container -->
 
 <script>
 let totalPoin=[null,null,null,null];
